@@ -287,6 +287,7 @@ textarea{width:100%;min-height:72px;border:1.5px solid var(--line);border-radius
 
 /* ===================== ДАНІ (легко доповнювати) ===================== */
 var L1="Veränderungen";
+var L2="Glück";
 
 // kind: D дія, R іменник, O опис, Z зв’язки й підсилювачі, F ціла фраза; S/P/U/I для слів-зв’язок
 var CARDS=[
@@ -309,7 +310,17 @@ var CARDS=[
  {lesson:L1,de:"häufig",uk:"частий; часто",ex:"Pflegekräfte arbeiten ___ am Wochenende.",ans:"häufig",col:["sehr häufig","ein häufiger Fehler","häufig vorkommen"],dict:"häufig",kind:"O"},
  {lesson:L1,de:"gefährlich",uk:"небезпечний",ex:"Die Arbeit auf der Baustelle ist ___.",ans:"gefährlich",col:["ein gefährlicher Beruf","für die Gesundheit gefährlich sein","gefährlich werden"],dict:"gefährlich",kind:"O"},
  {lesson:L1,de:"traurig",uk:"сумний",ex:"Ich bin ___, weil mein Kollege den Betrieb verlässt.",ans:"traurig",col:["traurig sein","traurig über etwas sein","ein trauriger Tag"],dict:"traurig",kind:"O"},
- {lesson:L1,de:"erledigen",uk:"виконувати, залагоджувати (справи)",ex:"Ich muss noch ein paar Aufgaben ___.",ans:"erledigen",col:["Aufgaben erledigen","Einkäufe erledigen","die Arbeit erledigen"],dict:"erledigen",kind:"D"}
+ {lesson:L1,de:"erledigen",uk:"виконувати, залагоджувати (справи)",ex:"Ich muss noch ein paar Aufgaben ___.",ans:"erledigen",col:["Aufgaben erledigen","Einkäufe erledigen","die Arbeit erledigen"],dict:"erledigen",kind:"D"},
+ {lesson:L2,de:"gemütlich",uk:"затишний, комфортний",ex:"Unser Wohnzimmer ist sehr ___.",ans:"gemütlich",col:["ein gemütlicher Abend", "eine gemütliche Wohnung", "es sich gemütlich machen"],dict:"gemütlich",kind:"O"},
+ {lesson:L2,de:"die Radtour",uk:"велосипедна поїздка",ex:"Am Sonntag machen wir eine ___ am Fluss.",ans:"Radtour",col:["eine Radtour machen", "eine Radtour planen", "auf einer Radtour sein"],dict:"Radtour",kind:"R"},
+ {lesson:L2,de:"die Vertretung",uk:"заміна, заступництво",ex:"Herr Klein übernimmt die ___ für Frau Müller.",ans:"Vertretung",col:["die Vertretung übernehmen", "eine Vertretung suchen", "in Vertretung"],dict:"Vertretung",kind:"R"},
+ {lesson:L2,de:"aufräumen",uk:"прибирати, наводити лад",ex:"Ich muss noch mein Zimmer ___.",ans:"aufräumen",col:["das Zimmer aufräumen", "den Schreibtisch aufräumen", "Spielzeug aufräumen"],dict:"aufräumen",kind:"D"},
+ {lesson:L2,de:"sich ausruhen",uk:"відпочивати",ex:"Nach der Arbeit möchte ich mich kurz ___.",ans:"ausruhen",col:["sich ein bisschen ausruhen", "sich nach der Arbeit ausruhen", "sich vom Stress ausruhen"],dict:"ausruhen",kind:"D"},
+ {lesson:L2,de:"sich vorbereiten",uk:"готуватися",ex:"Ich muss mich auf die Prüfung ___.",ans:"vorbereiten",col:["sich auf die Prüfung vorbereiten", "sich auf ein Gespräch vorbereiten", "sich gut vorbereiten"],dict:"vorbereiten",kind:"D"},
+ {lesson:L2,de:"üblich / üblicherweise",uk:"звичний, звичайний / зазвичай",ex:"___ frühstücke ich um acht Uhr.",ans:"Üblicherweise",col:["wie üblich", "gewöhnlich = normalerweise", "in der Regel = meistens"],dict:"üblich",kind:"Z",say:"üblich, üblicherweise"},
+ {lesson:L2,de:"pflegen",uk:"доглядати; плекати",ex:"Sie möchte ihre kranke Mutter zu Hause ___.",ans:"pflegen",col:["einen Kranken pflegen", "den Garten pflegen", "Kontakte pflegen"],dict:"pflegen",kind:"D"},
+ {lesson:L2,de:"die Hautpflege",uk:"догляд за шкірою",ex:"Für meine ___ benutze ich jeden Abend eine Creme.",ans:"Hautpflege",col:["die tägliche Hautpflege", "Produkte für die Hautpflege", "auf die Hautpflege achten"],dict:"Hautpflege",kind:"R"},
+ {lesson:L2,de:"etwas erledigen",uk:"залагоджувати, робити (справи)",ex:"Am Samstag will ich noch ein paar Besorgungen ___.",ans:"erledigen",col:["Besorgungen erledigen", "Termine erledigen", "alles auf einmal erledigen"],dict:"erledigen",kind:"D"}
 ];
 
 // готові «виделки»: word — ключове слово, ok — що поєднується, bad — зайве
@@ -341,7 +352,17 @@ var FIXES=[
  {lesson:L1,de:"häufig",parts:["Pflegekräfte","arbeiten","häufig","an Wochenende."],bad:3,fix:["am Wochenende.","an Wochenenden."],why:"Правильно: am Wochenende (an dem) або an Wochenenden (множина)."},
  {lesson:L1,de:"gefährlich",parts:["Die Arbeit","ist","gefährlich","für der Gesundheit."],bad:3,fix:["für die Gesundheit."],why:"Після für стоїть Akkusativ: für die Gesundheit."},
  {lesson:L1,de:"traurig",parts:["Ich bin traurig,","weil mein Kollege","verlässt den Betrieb."],bad:2,fix:["den Betrieb verlässt."],why:"У реченні з weil дієслово стоїть наприкінці: weil mein Kollege den Betrieb verlässt."},
- {lesson:L1,de:"erledigen",parts:["Ich habe","alle Aufgaben","geerledigt."],bad:2,fix:["erledigt."],why:"Дієслова з префіксом er- не мають ge- у Partizip II: erledigt."}
+ {lesson:L1,de:"erledigen",parts:["Ich habe","alle Aufgaben","geerledigt."],bad:2,fix:["erledigt."],why:"Дієслова з префіксом er- не мають ge- у Partizip II: erledigt."},
+ {lesson:L2,de:"gemütlich",parts:["Unser Wohnzimmer", "ist", "sehr", "gemütlichen."],bad:3,fix:["gemütlich."],why:"Після sein прикметник без закінчення: ist gemütlich."},
+ {lesson:L2,de:"die Radtour",parts:["Am Sonntag", "machen wir", "ein Radtour", "am Fluss."],bad:2,fix:["eine Radtour"],why:"Radtour жіночого роду: eine Radtour."},
+ {lesson:L2,de:"die Vertretung",parts:["Herr Klein", "übernimmt", "das Vertretung", "für Frau Müller."],bad:2,fix:["die Vertretung"],why:"Vertretung жіночого роду: die Vertretung."},
+ {lesson:L2,de:"aufräumen",parts:["Ich", "habe", "mein Zimmer", "geaufräumt."],bad:3,fix:["aufgeräumt."],why:"У дієсловах із відокремлюваним префіксом ge- стоїть після префікса: aufgeräumt."},
+ {lesson:L2,de:"sich ausruhen",parts:["Nach der Arbeit", "ruhe ich", "mir", "aus."],bad:2,fix:["mich"],why:"Sich ausruhen — зворотне дієслово: ich ruhe mich aus (Akkusativ)."},
+ {lesson:L2,de:"sich vorbereiten",parts:["Ich", "bereite mich", "für die Prüfung", "vor."],bad:2,fix:["auf die Prüfung"],why:"Sich vorbereiten вживається з auf + Akkusativ: sich auf die Prüfung vorbereiten."},
+ {lesson:L2,de:"üblich / üblicherweise",parts:["Das ist", "hier", "ein üblich", "Vorgehen."],bad:2,fix:["ein übliches"],why:"Перед іменником середнього роду прикметник має закінчення: ein übliches Vorgehen."},
+ {lesson:L2,de:"pflegen",parts:["Sie", "hat", "ihre Mutter", "zu Hause", "gepflegen."],bad:4,fix:["gepflegt."],why:"Pflegen — слабке дієслово: Partizip II = gepflegt."},
+ {lesson:L2,de:"die Hautpflege",parts:["Die Hautpflege", "sind", "mir", "sehr wichtig."],bad:1,fix:["ist"],why:"Підмет в однині: die Hautpflege ist."},
+ {lesson:L2,de:"etwas erledigen",parts:["Am Samstag", "erledige ich", "ein paar", "Besorgung."],bad:3,fix:["Besorgungen."],why:"Після ein paar іменник стоїть у множині: ein paar Besorgungen."}
 ];
 
 // по одній ситуації на кожну фразу
@@ -365,7 +386,17 @@ var SITS=[
  {lesson:L1,de:"häufig",sit:"Deine Freundin fragt: „Haben Pflegekräfte am Wochenende frei?“ Du sagst: Oft nicht.",uk:"Твоя подруга питає: «У доглядальників вихідні вільні?» Ти кажеш: часто ні.",ok:"Pflegekräfte arbeiten häufig am Wochenende.",opts:["Pflegekräfte arbeiten häufig am Wochenende.","Nach der Schule mache ich eine Ausbildung als Krankenpfleger.","In der Stadt entstehen viele neue Arbeitsplätze.","Der Lohn ist in diesem Betrieb zu niedrig."]},
  {lesson:L1,de:"gefährlich",sit:"Dein Vater arbeitet auf einer Baustelle. Deine Oma macht sich Sorgen und fragt, warum.",uk:"Твій тато працює на будові. Бабуся хвилюється й питає чому.",ok:"Die Arbeit auf der Baustelle ist gefährlich.",opts:["Die Arbeit auf der Baustelle ist gefährlich.","Die Behandlung im Krankenhaus dauert zwei Wochen.","Mein Gehalt kommt immer am Monatsende.","Mein Chef ist sehr streng, aber gerecht."]},
  {lesson:L1,de:"traurig",sit:"Dein Freund fragt: „Warum bist du heute so still?“ Dein Kollege geht weg.",uk:"Твій друг питає: «Чому ти сьогодні така тиха?» Твій колега йде.",ok:"Ich bin traurig, weil mein Kollege den Betrieb verlässt.",opts:["Ich bin traurig, weil mein Kollege den Betrieb verlässt.","Ich bin froh, dass ich eine neue Arbeit gefunden habe.","In der Stadt entstehen viele neue Arbeitsplätze.","Ich muss noch ein paar Aufgaben erledigen."]},
- {lesson:L1,de:"erledigen",sit:"Deine Mutter fragt: „Hast du heute viel zu tun?“ Du hast noch einige Aufgaben auf deiner Liste.",uk:"Твоя мама питає: «У тебе сьогодні багато справ?» У твоєму списку ще кілька завдань.",ok:"Ich muss noch ein paar Aufgaben erledigen.",opts:["Ich muss noch ein paar Aufgaben erledigen.","Meine Tante arbeitet als Pflegekraft in einem Krankenhaus.","Der Grund ist, dass es zu wenig Pflegekräfte gibt.","Die Arbeit auf der Baustelle ist gefährlich."]}
+ {lesson:L1,de:"erledigen",sit:"Deine Mutter fragt: „Hast du heute viel zu tun?“ Du hast noch einige Aufgaben auf deiner Liste.",uk:"Твоя мама питає: «У тебе сьогодні багато справ?» У твоєму списку ще кілька завдань.",ok:"Ich muss noch ein paar Aufgaben erledigen.",opts:["Ich muss noch ein paar Aufgaben erledigen.","Meine Tante arbeitet als Pflegekraft in einem Krankenhaus.","Der Grund ist, dass es zu wenig Pflegekräfte gibt.","Die Arbeit auf der Baustelle ist gefährlich."]},
+ {lesson:L2,de:"gemütlich",sit:"Du besuchst eine Freundin. Ihre Wohnung gefällt dir sehr.",uk:"Ти в гостях у подруги. Її квартира дуже тобі подобається.",ok:"Deine Wohnung ist wirklich gemütlich.",opts:["Ich muss schnell mein Zimmer aufräumen.", "Ich möchte mich heute zu Hause ausruhen.", "Deine Wohnung ist wirklich gemütlich.", "Üblicherweise frühstücke ich um acht Uhr."]},
+ {lesson:L2,de:"die Radtour",sit:"Dein Kollege fragt: „Was machst du am Wochenende?“ Du willst Rad fahren.",uk:"Колега питає: «Що робиш на вихідних?» Ти хочеш поїхати на велосипеді.",ok:"Ich mache am Sonntag eine Radtour.",opts:["Ich mache am Sonntag eine Radtour.", "Ich bereite mich auf das Gespräch vor.", "Üblicherweise frühstücke ich um acht Uhr.", "Deine Wohnung ist wirklich gemütlich."]},
+ {lesson:L2,de:"die Vertretung",sit:"Deine Chefin fragt, wer für die kranke Kollegin arbeiten kann. Du kannst helfen.",uk:"Керівниця питає, хто може замінити хвору колегу. Ти можеш допомогти.",ok:"Ich übernehme gern die Vertretung.",opts:["Deine Wohnung ist wirklich gemütlich.", "Ich übernehme gern die Vertretung.", "Meine Tante pflegt sie zu Hause.", "Ich muss noch ein paar Besorgungen erledigen."]},
+ {lesson:L2,de:"aufräumen",sit:"Deine Mutter kommt gleich zu Besuch. Dein Zimmer ist unordentlich.",uk:"Мама зараз прийде в гості. У твоїй кімнаті безлад.",ok:"Ich muss schnell mein Zimmer aufräumen.",opts:["Ich muss schnell mein Zimmer aufräumen.", "Ich mache am Sonntag eine Radtour.", "Ich suche etwas für meine Hautpflege.", "Deine Wohnung ist wirklich gemütlich."]},
+ {lesson:L2,de:"sich ausruhen",sit:"Eine Freundin fragt, warum du nicht mitkommst. Du bist sehr müde.",uk:"Подруга питає, чому ти не йдеш із нею. Ти дуже втомлена.",ok:"Ich möchte mich heute zu Hause ausruhen.",opts:["Deine Wohnung ist wirklich gemütlich.", "Ich muss noch ein paar Besorgungen erledigen.", "Ich möchte mich heute zu Hause ausruhen.", "Ich muss schnell mein Zimmer aufräumen."]},
+ {lesson:L2,de:"sich vorbereiten",sit:"Morgen hast du ein Vorstellungsgespräch. Dein Freund fragt, was du gerade machst.",uk:"Завтра в тебе співбесіда. Друг питає, що ти зараз робиш.",ok:"Ich bereite mich auf das Gespräch vor.",opts:["Ich mache am Sonntag eine Radtour.", "Ich übernehme gern die Vertretung.", "Ich bereite mich auf das Gespräch vor.", "Ich möchte mich heute zu Hause ausruhen."]},
+ {lesson:L2,de:"üblich / üblicherweise",sit:"Jemand fragt, wann du normalerweise frühstückst.",uk:"Хтось питає, коли ти зазвичай снідаєш.",ok:"Üblicherweise frühstücke ich um acht Uhr.",opts:["Ich muss schnell mein Zimmer aufräumen.", "Üblicherweise frühstücke ich um acht Uhr.", "Ich übernehme gern die Vertretung.", "Ich mache am Sonntag eine Radtour."]},
+ {lesson:L2,de:"pflegen",sit:"Der Arzt fragt, wer sich zu Hause um deine Oma kümmert.",uk:"Лікар питає, хто вдома доглядає твою бабусю.",ok:"Meine Tante pflegt sie zu Hause.",opts:["Deine Wohnung ist wirklich gemütlich.", "Ich suche etwas für meine Hautpflege.", "Ich muss schnell mein Zimmer aufräumen.", "Meine Tante pflegt sie zu Hause."]},
+ {lesson:L2,de:"die Hautpflege",sit:"Die Verkäuferin in der Drogerie fragt, wofür du ein Produkt suchst.",uk:"Продавчиня в дрогерії питає, для чого тобі товар.",ok:"Ich suche etwas für meine Hautpflege.",opts:["Ich suche etwas für meine Hautpflege.", "Ich übernehme gern die Vertretung.", "Meine Tante pflegt sie zu Hause.", "Ich bereite mich auf das Gespräch vor."]},
+ {lesson:L2,de:"etwas erledigen",sit:"Du hast heute viele Termine. Eine Freundin möchte sich treffen.",uk:"Сьогодні в тебе багато справ. Подруга хоче зустрітися.",ok:"Ich muss noch ein paar Besorgungen erledigen.",opts:["Ich mache am Sonntag eine Radtour.", "Meine Tante pflegt sie zu Hause.", "Ich möchte mich heute zu Hause ausruhen.", "Ich muss noch ein paar Besorgungen erledigen."]}
 ];
 
 // групи для «виделок»: зайві варіанти беруться з іншої групи, щоб не збігатися за змістом
@@ -373,7 +404,8 @@ var GRP={"der Betrieb":1,"die Ausbildung":1,"als Pflegekraft arbeiten":1,"das Ge
  "heilen":2,"die Behandlung":2,
  "entstehen":3,"im Vergleich zu / im Gegensatz zu":3,"der Grund ist, dass":3,
  "streng sein":4,"schwierig":4,"schlecht":4,"froh":4,"laut":4,"häufig":4,"gefährlich":4,"traurig":4,
- "erledigen":5};
+ "erledigen":5,
+ "aufräumen":5,"etwas erledigen":5,"sich ausruhen":6,"sich vorbereiten":6,"pflegen":7,"die Hautpflege":7};
 
 var KINDS={D:"Дія (що робити?)",R:"Хто? Що? (іменник)",O:"Який? Як? (опис)",Z:"Зв’язки й підсилювачі",F:"Ціла фраза / репліка",S:"Почати / додати",P:"Протиставити",U:"Підсумувати",I:"Підсилити думку"};
 var CORE=["D","R","O","Z","F"], CONN=["S","P","U","I"];
