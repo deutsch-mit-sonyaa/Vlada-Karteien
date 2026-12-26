@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=PT+Serif:wght@400;700&display=swap">
 <style>
 /* Layout: one centred column (max 680px). Lesson chips on top, one flip card as the hero, two answer buttons; a Practice tab with eight exercises; settings and progress code at the bottom. Palette: blush pink. */
 /* Palette: soft blush #F7C5BC as the brand colour, warm rose-brown ink. */
@@ -200,6 +200,58 @@ details.settings[open] summary::after{content:"–"}
 textarea{width:100%;min-height:72px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);padding:8px 10px;font-size:12px;resize:vertical}
 .btn-danger{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ===== Style C "Gradient", Vlada palette grabient.com/kS6g40ZQy9NUSPi (Sofiia's default for all decks) =====
+   Headline font: Jost (Google Fonts). */
+:root:root:root{--word:#3a2a25;--bg:#faf6f2;--surface:#ffffff;--surface-2:#f3ece5;--ink:#3f2f2a;--muted:#7a655e;--line:#e3d6cb;
+--pink:#b9968b;--pink-soft:#f6efe8;--pink-ink:#6f5149;--blue:#b18b81;--blue-soft:#ede3d7;--blue-ink:#5a413a;
+--brown:#b9968b;--brown-soft:#f6efe8;--brown-ink:#6f5149;--latte:#b18b81;--latte-soft:#ede3d7;--latte-ink:#5a413a;
+--good:#3f7350;--good-soft:#dcebdf;--bad:#a4483f;--bad-soft:#f5deda;--shadow:none;
+--display:"Jost",ui-sans-serif,sans-serif;--body:Georgia,"PT Serif",serif;color-scheme:light}
+html{background:#dac7b9}
+body{background:linear-gradient(200deg,#f4ede5 0,#ede3d7 38%,#dac7b9 100%) fixed;min-height:100vh}
+header{align-items:center;text-align:center}.stats{justify-content:center}
+.eyebrow,.lang,.label,.bin-name{letter-spacing:0;text-transform:none;font-size:14px;font-weight:400}
+h1{font-weight:600;font-size:clamp(28px,8.6vw,40px)}h1 em{color:#9b766c}
+.chip,.chip.k,.chip.r{background:rgba(255,255,255,.6);color:#5a413a;font-weight:400}
+.lessons{align-items:center}.lesson-row{justify-content:center}
+.lchip,.toggle,.controls select{background:rgba(255,255,255,.55);border-color:transparent;font-weight:400;color:#5f4740}
+.lchip[aria-pressed=true],.lchip.all[aria-pressed=true],.toggle[aria-pressed=true]{background:#6f5149;color:#fff;border-color:#6f5149}
+.tabs{background:rgba(255,255,255,.5);border-radius:999px}.tab{border-radius:999px;font-family:var(--display);font-weight:500;font-size:15px}
+.tab[aria-selected=true]{background:#fff}
+.bar{background:rgba(255,255,255,.75)}.bar i{background:#b9968b}
+.card{min-height:360px}
+.face{border:0;border-radius:36px;padding:28px 26px}
+.front{background:radial-gradient(circle at 18% 12%,#c4a699 0,transparent 55%),radial-gradient(circle at 85% 88%,#b18b81 0,transparent 60%),#e5d8cb;border:0}
+.phrase{font-weight:600;font-size:38px;color:#3a2a25;overflow-wrap:break-word;max-width:100%;min-width:0}
+.front .phrase.ua{font-size:34px}.front .main{min-width:0}
+.front .lang,.front .hint{color:#5a413a}.front .tag{background:rgba(255,255,255,.55);color:#5a413a;font-weight:400}
+.tag{font-weight:400;letter-spacing:0;font-size:12px}
+.front .say{background:rgba(255,255,255,.6);border:0;color:#5a413a}
+.big{font-weight:600;color:#3a2a25;font-size:26px;line-height:1.2}
+.back .say{border:0}.dict{font-weight:400}
+.block{border-top:1px solid #ece2d8}.ex{font-size:18px}
+.col{background:#f3ece5;border-radius:999px;font-weight:400;padding:5px 13px}
+.btn{border-radius:999px;font-family:var(--display);font-weight:500;font-size:15px;border:0}.btn-sm{font-size:13.5px;padding:10px 14px}
+.btn-r{background:#c4a699;color:#4a332d}.btn-k,.btn-dark{background:#6f5149;color:#fff}.btn-plain{background:#f3ece5;color:#3f2f2a}
+.win,.gap-in{border-bottom-color:#b9968b}.gap-in{border-bottom-style:solid;padding:3px 8px;font-size:16px}
+.fb.wfb.good{color:#24502f}
+button.uk{width:38px;height:38px;border:1px solid #d6c6b8;border-radius:50%;background:#fff;color:#5a413a;font:400 17px/1 var(--body);padding:0;cursor:pointer}
+.uk:active{background:#ede3d7}.uml{display:inline-flex;gap:6px}.uml.auto{display:flex;margin:8px 0}
+.panel{border:0;border-radius:32px}.panel h2{font-weight:600;font-size:22px}
+details.settings{border:0;border-radius:28px;background:rgba(255,255,255,.7)}
+.ex-tab{border:0;background:rgba(255,255,255,.55);border-radius:20px;font-family:var(--display);font-weight:500;color:#5f4740}
+.ex-tab small{font-family:var(--body)}.ex-tab[aria-selected=true]{background:#6f5149;color:#fff}
+.m,.opt,.schip{border-radius:18px;font-weight:400;border-color:#e3d6cb;font-size:15px}.bin,.pool{border-radius:22px}.fopt{font-weight:400}
+.fork-key{background:#6f5149;color:#fff;font-weight:600;font-size:clamp(20px,5.6vw,30px);border-radius:22px;max-width:100%}
+.sit-text{font-weight:600}.score{font-weight:600}
+.list b{font-weight:700}
+.phrase{font-size:44px}.front .phrase.ua{font-size:36px}.big{font-size:29px}.panel h2{font-size:25px}
+.btn,.tab{font-size:17px}.btn-sm{font-size:15.5px}.ex-tab{font-size:15px}h1{font-size:clamp(32px,10vw,46px)}
+.win::placeholder{color:#7a655e;opacity:1}.write[data-kind="word"] .win{border-color:#b9968b;color:#3a2a25}
+
+.write{margin-top:16px;width:100%}.win{width:100%;box-sizing:border-box;font:400 19px/1.3 var(--body);color:#3a2a25;padding:10px 14px;border:0;border-bottom:2px solid #b9968b;border-radius:14px 14px 4px 4px;background:rgba(255,255,255,.65);outline:none}
+.win:focus{background:#fff}.win.good{border-bottom-color:var(--good)}.win.wrong{border-bottom-color:var(--bad)}
+.wrow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}.wfb{margin-top:8px;font-family:var(--body);font-weight:400;font-size:15px}
 </style>
 
 <div class="wrap">
@@ -334,7 +386,25 @@ var CARDS=[
  {lesson:L3,de:"wählen",uk:"вибирати, обирати",ex:"Digitale Nomaden können ihren Arbeitsort selbst ___.",ans:"wählen",col:["den Arbeitsort wählen","ein Land wählen","frei wählen"],dict:"wählen",kind:"D"},
  {lesson:L3,de:"am Computer arbeiten",uk:"працювати за комп’ютером",ex:"Ich arbeite jeden Tag acht Stunden am ___.",ans:"Computer",col:["am Computer arbeiten","am Computer sitzen","den ganzen Tag am Computer"],dict:"Computer",kind:"F"},
  {lesson:L3,de:"genießen",uk:"насолоджуватися",ex:"Nach der Arbeit ___ ich den Sonnenuntergang am Meer.",ans:"genieße",col:["das Leben genießen","die Sonne genießen","die Freiheit genießen"],dict:"genießen",kind:"D"},
- {lesson:L3,de:"anstrengend",uk:"виснажливий, важкий, втомливий",ex:"Ständig zu reisen ist auch ___.",ans:"anstrengend",col:["sehr anstrengend","ein anstrengender Tag","anstrengend sein"],dict:"anstrengend",kind:"O"}
+ {lesson:L3,de:"anstrengend",uk:"виснажливий, важкий, втомливий",ex:"Ständig zu reisen ist auch ___.",ans:"anstrengend",col:["sehr anstrengend","ein anstrengender Tag","anstrengend sein"],dict:"anstrengend",kind:"O"},
+ {lesson:L3,de:"seinen Lebensunterhalt verdienen",uk:"заробляти на життя",ex:"Sie verdient ihren ___ mit Online-Kursen.",ans:"Lebensunterhalt",col:["seinen Lebensunterhalt verdienen", "den Lebensunterhalt sichern", "Geld für den Lebensunterhalt"],dict:"Lebensunterhalt",kind:"F"},
+ {lesson:L3,de:"überall",uk:"всюди, скрізь",ex:"Heute gibt es fast ___ gutes Internet.",ans:"überall",col:["überall auf der Welt", "fast überall", "überall gleich"],dict:"überall",kind:"O"},
+ {lesson:L3,de:"langfristig",uk:"довгостроково, у довгій перспективі",ex:"Ich möchte nicht ___ ohne festes Zuhause leben.",ans:"langfristig",col:["langfristig planen", "eine langfristige Lösung", "langfristig denken"],dict:"langfristig",kind:"O"},
+ {lesson:L3,de:"das Nomadenleben",uk:"життя кочівника",ex:"Das ___ ist nicht immer leicht.",ans:"Nomadenleben",col:["ein Nomadenleben führen", "das Nomadenleben genießen", "vom Nomadenleben träumen"],dict:"Nomadenleben",kind:"R"},
+ {lesson:L3,de:"der Auftrag, die Aufträge",uk:"замовлення, доручення",ex:"Als Freelancerin bekomme ich viele ___ aus Deutschland.",ans:"Aufträge",col:["einen Auftrag bekommen", "neue Aufträge suchen", "einen Auftrag erledigen"],dict:"Auftrag",kind:"R"},
+ {lesson:L3,de:"unterwegs",uk:"у дорозі, в русі",ex:"Ich bin oft ___ und arbeite im Zug.",ans:"unterwegs",col:["viel unterwegs sein", "unterwegs arbeiten", "Ich bin gerade unterwegs."],dict:"unterwegs",kind:"O"},
+ {lesson:L3,de:"der Traum",uk:"мрія; сон",ex:"Mein ___ ist ein Jahr am Meer.",ans:"Traum",col:["einen Traum haben", "sich einen Traum erfüllen", "ein Traum wird wahr"],dict:"Traum",kind:"R"},
+ {lesson:L3,de:"der Graus",uk:"жах, кошмар (про щось дуже неприємне)",ex:"Für die einen ist das ein Traum, für die anderen ein ___.",ans:"Graus",col:["für die einen ein Traum, für die anderen ein Graus", "Das ist mir ein Graus.", "ein echter Graus"],dict:"Graus",kind:"R"},
+ {lesson:L3,de:"sich lohnen",uk:"бути вартим, окупатися",ex:"Die lange Reise hat sich wirklich ___.",ans:"gelohnt",col:["Das lohnt sich.", "Es lohnt sich, früh aufzustehen.", "sich finanziell lohnen"],dict:"lohnen",kind:"D"},
+ {lesson:L3,de:"klingen",uk:"звучати",ex:"Dein Plan ___ super!",ans:"klingt",col:["Das klingt gut.", "klingt interessant", "klingt nach Abenteuer"],dict:"klingen",kind:"D"},
+ {lesson:L3,de:"der Vorzug, die Vorzüge",uk:"перевага",ex:"Das Leben am Meer hat viele ___.",ans:"Vorzüge",col:["viele Vorzüge haben", "die Vorzüge genießen", "ein großer Vorzug"],dict:"Vorzug",kind:"R"},
+ {lesson:L3,de:"das Stichwort",uk:"ключове слово; «саме так, і ось чому»",ex:"Was mir am wichtigsten ist? ___: Freiheit!",ans:"Stichwort",col:["Stichwort: Freiheit", "ein wichtiges Stichwort", "Stichworte notieren"],dict:"Stichwort",kind:"R"},
+ {lesson:L3,de:"einschätzen",uk:"оцінювати (ризик, ситуацію)",ex:"Man muss das Risiko richtig ___.",ans:"einschätzen",col:["das Risiko einschätzen", "die Situation einschätzen", "sich selbst richtig einschätzen"],dict:"einschätzen",kind:"D"},
+ {lesson:L3,de:"wie gelähmt sein",uk:"заціпеніти, бути наче паралізованою",ex:"Vor Angst war ich wie ___.",ans:"gelähmt",col:["vor Angst wie gelähmt sein", "wie gelähmt dasitzen", "sich wie gelähmt fühlen"],dict:"gelähmt",kind:"F"},
+ {lesson:L3,de:"sich in etwas stürzen",uk:"кинутися у щось з головою (stürzen — падати)",ex:"Sie hat sich ins Abenteuer ___.",ans:"gestürzt",col:["sich ins Abenteuer stürzen", "sich in die Arbeit stürzen", "vom Fahrrad stürzen"],dict:"stürzen",kind:"D"},
+ {lesson:L3,de:"die Wahrheit",uk:"правда",ex:"Ehrlich gesagt, die ___ ist: Ich vermisse mein Zuhause.",ans:"Wahrheit",col:["die Wahrheit sagen", "die ganze Wahrheit", "in Wahrheit"],dict:"Wahrheit",kind:"R"},
+ {lesson:L3,de:"einen Weg einschlagen",uk:"обрати шлях (у житті)",ex:"Nach der Uni hat sie einen ganz neuen Weg ___.",ans:"eingeschlagen",col:["einen neuen Weg einschlagen", "eine Richtung einschlagen", "eine Laufbahn einschlagen"],dict:"einschlagen",kind:"D"},
+ {lesson:L3,de:"die Laktoseunverträglichkeit",uk:"непереносимість лактози",ex:"Ich trinke keine Milch, ich habe eine ___.",ans:"Laktoseunverträglichkeit",col:["eine Laktoseunverträglichkeit haben", "laktosefreie Milch", "Ich vertrage keine Milch."],dict:"Laktoseunverträglichkeit",kind:"R"}
 ];
 
 // готові «виделки»: word — ключове слово, ok — що поєднується, bad — зайве
@@ -344,7 +414,8 @@ var FORKS=[
  {lesson:L1,word:"die Behandlung",ok:["bekommen","eine neue","dauert lange"],bad:["erledigen"],why:"Behandlung: bekommen, eine neue Behandlung, dauert lange. Erledigen вживається про справи й завдання."},
  {lesson:L1,word:"erledigen",ok:["Aufgaben","Einkäufe","Hausaufgaben"],bad:["Krankheiten"],why:"Erledigen: справи, завдання, покупки. Хвороби лікують: Krankheiten heilen."},
  {lesson:L3,word:"die Zeit",ok:["sich einteilen","genießen","verlieren"],bad:["wählen"],why:"Zeit: sich die Zeit einteilen, die Zeit genießen, Zeit verlieren. Wählen — про вибір (ein Land, den Arbeitsort)."},
- {lesson:L3,word:"am Computer",ok:["arbeiten","sitzen","spielen"],bad:["liegen"],why:"Am Computer arbeiten, sitzen, spielen. Liegen кажемо про ліжко чи лежак: im Liegestuhl liegen."}
+ {lesson:L3,word:"am Computer",ok:["arbeiten","sitzen","spielen"],bad:["liegen"],why:"Am Computer arbeiten, sitzen, spielen. Liegen кажемо про ліжко чи лежак: im Liegestuhl liegen."},
+ {lesson:L3,word:"einen Traum",ok:["haben","sich erfüllen","verwirklichen"],bad:["einschlagen"],why:"Traum: einen Traum haben, sich einen Traum erfüllen, verwirklichen. Einschlagen кажемо про шлях: einen Weg einschlagen."}
 ];
 
 // по одному реченню з однією помилкою на кожну фразу
@@ -391,7 +462,25 @@ var FIXES=[
  {lesson:L3,de:"wählen",parts:["Du","kannst","dein Arbeitsort","selbst wählen."],bad:2,fix:["deinen Arbeitsort"],why:"Arbeitsort чоловічого роду, Akkusativ: deinen Arbeitsort."},
  {lesson:L3,de:"am Computer arbeiten",parts:["Ich","arbeite","auf dem Computer","den ganzen Tag."],bad:2,fix:["am Computer"],why:"Кажемо am Computer arbeiten (an dem Computer)."},
  {lesson:L3,de:"genießen",parts:["Gestern","habe ich","die Sonne","genießt."],bad:3,fix:["genossen."],why:"Genießen — сильне дієслово: Partizip II = genossen."},
- {lesson:L3,de:"anstrengend",parts:["Das war","ein","anstrengende","Tag."],bad:2,fix:["anstrengender"],why:"Tag чоловічого роду: ein anstrengender Tag."}
+ {lesson:L3,de:"anstrengend",parts:["Das war","ein","anstrengende","Tag."],bad:2,fix:["anstrengender"],why:"Tag чоловічого роду: ein anstrengender Tag."},
+ {lesson:L3,de:"seinen Lebensunterhalt verdienen",parts:["Sie", "verdient", "seinen Lebensunterhalt", "mit Online-Kursen."],bad:2,fix:["ihren Lebensunterhalt"],why:"Підмет sie (вона), тому присвійний займенник ihr: sie verdient ihren Lebensunterhalt."},
+ {lesson:L3,de:"überall",parts:["Mit dem Laptop", "kann ich", "über all", "arbeiten."],bad:2,fix:["überall"],why:"Überall пишемо разом."},
+ {lesson:L3,de:"langfristig",parts:["Wir", "brauchen", "eine langfristig", "Lösung."],bad:2,fix:["eine langfristige"],why:"Перед іменником прикметник має закінчення: eine langfristige Lösung."},
+ {lesson:L3,de:"das Nomadenleben",parts:["Der Nomadenleben", "ist", "nicht immer", "leicht."],bad:0,fix:["Das Nomadenleben"],why:"Рід визначає останнє слово: das Leben, тому das Nomadenleben."},
+ {lesson:L3,de:"der Auftrag, die Aufträge",parts:["Ich", "habe", "zwei neue", "Auftrage."],bad:3,fix:["Aufträge."],why:"Множина з умлаутом: der Auftrag → die Aufträge."},
+ {lesson:L3,de:"unterwegs",parts:["Ich", "bin", "oft", "unterweg."],bad:3,fix:["unterwegs."],why:"Слово пишемо з -s у кінці: unterwegs."},
+ {lesson:L3,de:"der Traum",parts:["Ich", "habe", "eine Traum:", "ein Jahr am Meer."],bad:2,fix:["einen Traum:"],why:"Traum чоловічого роду, Akkusativ: einen Traum."},
+ {lesson:L3,de:"der Graus",parts:["Früh aufstehen", "ist", "für mich", "eine Graus."],bad:3,fix:["ein Graus."],why:"Graus чоловічого роду: ein Graus."},
+ {lesson:L3,de:"sich lohnen",parts:["Die Reise", "hat", "gelohnt sich."],bad:2,fix:["sich gelohnt."],why:"Зворотний займенник стоїть перед Partizip II: Die Reise hat sich gelohnt."},
+ {lesson:L3,de:"klingen",parts:["Das", "klingen", "wirklich", "gut!"],bad:1,fix:["klingt"],why:"Підмет das в однині: das klingt."},
+ {lesson:L3,de:"der Vorzug, die Vorzüge",parts:["Das Leben", "am Meer", "hat", "viele Vorzug."],bad:3,fix:["viele Vorzüge."],why:"Після viele іменник у множині: viele Vorzüge."},
+ {lesson:L3,de:"das Stichwort",parts:["Das", "ist", "ein wichtige", "Stichwort."],bad:2,fix:["ein wichtiges"],why:"Stichwort середнього роду: ein wichtiges Stichwort."},
+ {lesson:L3,de:"einschätzen",parts:["Ich", "kann", "das Risiko", "gut einschätze."],bad:3,fix:["gut einschätzen."],why:"Після модального дієслова kann стоїть інфінітив: einschätzen."},
+ {lesson:L3,de:"wie gelähmt sein",parts:["Ich", "war", "vor Angst", "wie gelähmen."],bad:3,fix:["wie gelähmt."],why:"Тут потрібен Partizip II: wie gelähmt."},
+ {lesson:L3,de:"sich in etwas stürzen",parts:["Sie", "hat sich", "ins Abenteuer", "gestürzen."],bad:3,fix:["gestürzt."],why:"Stürzen — слабке дієслово: Partizip II gestürzt."},
+ {lesson:L3,de:"die Wahrheit",parts:["Bitte", "sag", "mir", "das Wahrheit."],bad:3,fix:["die Wahrheit."],why:"Wahrheit жіночого роду: die Wahrheit."},
+ {lesson:L3,de:"einen Weg einschlagen",parts:["Sie", "hat", "einen neuen Weg", "eingeschlagt."],bad:3,fix:["eingeschlagen."],why:"Einschlagen — сильне дієслово: Partizip II eingeschlagen."},
+ {lesson:L3,de:"die Laktoseunverträglichkeit",parts:["Ich", "habe", "ein Laktoseunverträglichkeit."],bad:2,fix:["eine Laktoseunverträglichkeit."],why:"Слова на -keit жіночого роду: eine Laktoseunverträglichkeit."}
 ];
 
 // по одній ситуації на кожну фразу
@@ -438,7 +527,25 @@ var SITS=[
  {lesson:L3,de:"wählen",sit:"Eine Freundin fragt: „Warum gefällt dir das Leben als digitale Nomadin?“ Du entscheidest selbst, wo du lebst.",uk:"Подруга питає: «Чому тобі подобається життя цифрової кочівниці?» Ти сама вирішуєш, де жити.",ok:"Ich kann selbst wählen, wo ich lebe.",opts:["Ich kann selbst wählen, wo ich lebe.", "Der Nachteil ist die finanzielle Unsicherheit.", "Nein, ich kann ortsunabhängig arbeiten.", "Heute war ich total faul."]},
  {lesson:L3,de:"am Computer arbeiten",sit:"Dein Opa fragt: „Was machst du eigentlich den ganzen Tag?“ Du programmierst Webseiten.",uk:"Дідусь питає: «А що ти взагалі робиш цілий день?» Ти програмуєш вебсайти.",ok:"Ich arbeite den ganzen Tag am Computer.",opts:["Ich möchte über den eigenen Tellerrand hinausblicken.", "Wow, sie ist ja Hals über Kopf abgereist!", "Ich kann selbst wählen, wo ich lebe.", "Ich arbeite den ganzen Tag am Computer."]},
  {lesson:L3,de:"genießen",sit:"Deine Schwester fragt: „Wie ist dein Urlaub am Meer?“ Es ist wunderschön.",uk:"Сестра питає: «Як твоя відпустка на морі?» Тут чудово.",ok:"Ich genieße jeden Tag die Sonne und das Meer.",opts:["Ich arbeite den ganzen Tag am Computer.", "Ich möchte über den eigenen Tellerrand hinausblicken.", "Das ist flexibel, ich teile mir meine Zeit selber ein.", "Ich genieße jeden Tag die Sonne und das Meer."]},
- {lesson:L3,de:"anstrengend",sit:"Dein Freund fragt: „Ist das Nomadenleben immer nur toll?“ Du musst oft packen und umziehen.",uk:"Друг питає: «Життя кочівника завжди лише класне?» Тобі часто доводиться пакуватися й переїжджати.",ok:"Nein, ständig zu reisen ist auch anstrengend.",opts:["Ich liege gerade im Liegestuhl am Strand.", "Nein, ständig zu reisen ist auch anstrengend.", "Lass lieber die Finger davon!", "Wow, sie ist ja Hals über Kopf abgereist!"]}
+ {lesson:L3,de:"anstrengend",sit:"Dein Freund fragt: „Ist das Nomadenleben immer nur toll?“ Du musst oft packen und umziehen.",uk:"Друг питає: «Життя кочівника завжди лише класне?» Тобі часто доводиться пакуватися й переїжджати.",ok:"Nein, ständig zu reisen ist auch anstrengend.",opts:["Ich liege gerade im Liegestuhl am Strand.", "Nein, ständig zu reisen ist auch anstrengend.", "Lass lieber die Finger davon!", "Wow, sie ist ja Hals über Kopf abgereist!"]},
+ {lesson:L3,de:"seinen Lebensunterhalt verdienen",sit:"Deine Tante fragt: „Wovon lebst du eigentlich auf Reisen?“ Du gibst online Deutschkurse.",uk:"Тітка питає: «А з чого ти взагалі живеш у подорожах?» Ти проводиш онлайн-курси німецької.",ok:"Ich verdiene meinen Lebensunterhalt mit Online-Kursen.",opts:["Die Vorzüge sind Freiheit und Abenteuer.", "Das klingt super!", "Ehrlich gesagt, die Wahrheit ist: Ich vermisse euch.", "Ich verdiene meinen Lebensunterhalt mit Online-Kursen."]},
+ {lesson:L3,de:"überall",sit:"Ein Freund fragt: „Wo kannst du arbeiten?“ Du brauchst nur WLAN.",uk:"Друг питає: «Де ти можеш працювати?» Тобі потрібен лише вайфай.",ok:"Ich kann überall arbeiten, wo es WLAN gibt.",opts:["Nein, ich habe einen ganz neuen Weg eingeschlagen.", "Ja, ich habe gerade viele Aufträge.", "Das kann ich schwer einschätzen.", "Ich kann überall arbeiten, wo es WLAN gibt."]},
+ {lesson:L3,de:"langfristig",sit:"Deine Mutter fragt: „Willst du für immer so leben?“ Später möchtest du ein festes Zuhause.",uk:"Мама питає: «Ти хочеш завжди так жити?» Пізніше ти хочеш мати постійний дім.",ok:"Langfristig möchte ich ein festes Zuhause haben.",opts:["Langfristig möchte ich ein festes Zuhause haben.", "Mein Traum ist ein Jahr auf Bali.", "Ich kann überall arbeiten, wo es WLAN gibt.", "Die Vorzüge sind Freiheit und Abenteuer."]},
+ {lesson:L3,de:"das Nomadenleben",sit:"Eine Kollegin fragt: „Wie findest du dein Leben ohne festes Zuhause?“ Du bist sehr glücklich.",uk:"Колега питає: «Як тобі життя без постійного дому?» Ти дуже щаслива.",ok:"Ich liebe das Nomadenleben!",opts:["Ich liebe das Nomadenleben!", "Ich war vor Angst wie gelähmt.", "Ja, aber sie hat sich wirklich gelohnt.", "Nein, das ist für mich ein Graus!"]},
+ {lesson:L3,de:"der Auftrag, die Aufträge",sit:"Dein Freund fragt: „Hast du gerade genug Arbeit als Freelancerin?“",uk:"Друг питає: «У тебе зараз достатньо роботи як у фрилансерки?»",ok:"Ja, ich habe gerade viele Aufträge.",opts:["Ja, ich habe gerade viele Aufträge.", "Nein, ich habe einen ganz neuen Weg eingeschlagen.", "Ich liebe das Nomadenleben!", "Ich kann überall arbeiten, wo es WLAN gibt."]},
+ {lesson:L3,de:"unterwegs",sit:"Deine Freundin ruft an: „Bist du zu Hause?“ Du sitzt im Zug nach Lissabon.",uk:"Подруга телефонує: «Ти вдома?» Ти сидиш у потязі до Лісабона.",ok:"Nein, ich bin gerade unterwegs.",opts:["Nein, ich bin gerade unterwegs.", "Nein, ich habe einen ganz neuen Weg eingeschlagen.", "Das klingt super!", "Nein, das ist für mich ein Graus!"]},
+ {lesson:L3,de:"der Traum",sit:"Ein Kollege fragt: „Was möchtest du unbedingt einmal machen?“",uk:"Колега питає: «Що ти неодмінно хочеш колись зробити?»",ok:"Mein Traum ist ein Jahr auf Bali.",opts:["Nein, ich bin gerade unterwegs.", "Mein Traum ist ein Jahr auf Bali.", "Das klingt super!", "Das kann ich schwer einschätzen."]},
+ {lesson:L3,de:"der Graus",sit:"Deine Freundin fragt: „Möchtest du auch jeden Monat umziehen?“ Du findest das schrecklich.",uk:"Подруга питає: «Ти теж хотіла б щомісяця переїжджати?» Тобі це здається жахливим.",ok:"Nein, das ist für mich ein Graus!",opts:["Ich war vor Angst wie gelähmt.", "Das klingt super!", "Nein, ich bin gerade unterwegs.", "Nein, das ist für mich ein Graus!"]},
+ {lesson:L3,de:"sich lohnen",sit:"Dein Bruder fragt: „War die Reise nach Japan nicht zu teuer?“ Sie war teuer, aber wunderschön.",uk:"Брат питає: «Поїздка в Японію не була задорогою?» Вона була дорогою, але чудовою.",ok:"Ja, aber sie hat sich wirklich gelohnt.",opts:["Die Vorzüge sind Freiheit und Abenteuer.", "Ja, aber sie hat sich wirklich gelohnt.", "Ich wollte mich ins Abenteuer stürzen.", "Nein, ich bin gerade unterwegs."]},
+ {lesson:L3,de:"klingen",sit:"Deine Freundin erzählt: „Nächsten Monat arbeite ich aus Spanien!“",uk:"Подруга розповідає: «Наступного місяця я працюю з Іспанії!»",ok:"Das klingt super!",opts:["Das kann ich schwer einschätzen.", "Das klingt super!", "Ich kann überall arbeiten, wo es WLAN gibt.", "Ich verdiene meinen Lebensunterhalt mit Online-Kursen."]},
+ {lesson:L3,de:"der Vorzug, die Vorzüge",sit:"Ein Kollege fragt: „Was ist gut am Leben als digitale Nomadin?“",uk:"Колега питає: «Що доброго в житті цифрової кочівниці?»",ok:"Die Vorzüge sind Freiheit und Abenteuer.",opts:["Mein Traum ist ein Jahr auf Bali.", "Ja, aber sie hat sich wirklich gelohnt.", "Die Vorzüge sind Freiheit und Abenteuer.", "Nein danke, ich habe eine Laktoseunverträglichkeit."]},
+ {lesson:L3,de:"das Stichwort",sit:"Deine Lehrerin fragt: „Was ist dir beim Reisen am wichtigsten?“ Du antwortest kurz.",uk:"Вчителька питає: «Що для тебе найважливіше в подорожах?» Ти відповідаєш коротко.",ok:"Stichwort: Freiheit!",opts:["Ich liebe das Nomadenleben!", "Ich verdiene meinen Lebensunterhalt mit Online-Kursen.", "Nein danke, ich habe eine Laktoseunverträglichkeit.", "Stichwort: Freiheit!"]},
+ {lesson:L3,de:"einschätzen",sit:"Dein Freund fragt: „Ist es gefährlich, allein nach Peru zu reisen?“ Du weißt es nicht genau.",uk:"Друг питає: «Небезпечно самій їхати в Перу?» Ти точно не знаєш.",ok:"Das kann ich schwer einschätzen.",opts:["Mein Traum ist ein Jahr auf Bali.", "Das kann ich schwer einschätzen.", "Das klingt super!", "Ich kann überall arbeiten, wo es WLAN gibt."]},
+ {lesson:L3,de:"wie gelähmt sein",sit:"Deine Freundin fragt: „Was hast du gemacht, als dein Pass weg war?“ Du konntest dich nicht bewegen.",uk:"Подруга питає: «Що ти зробила, коли зник паспорт?» Ти не могла поворухнутися.",ok:"Ich war vor Angst wie gelähmt.",opts:["Ich war vor Angst wie gelähmt.", "Langfristig möchte ich ein festes Zuhause haben.", "Die Vorzüge sind Freiheit und Abenteuer.", "Ja, ich habe gerade viele Aufträge."]},
+ {lesson:L3,de:"sich in etwas stürzen",sit:"Deine Kollegin fragt: „Warum hast du so schnell gekündigt?“ Du wolltest sofort etwas Neues erleben.",uk:"Колега питає: «Чому ти так швидко звільнилася?» Ти хотіла одразу пережити щось нове.",ok:"Ich wollte mich ins Abenteuer stürzen.",opts:["Ich wollte mich ins Abenteuer stürzen.", "Ich war vor Angst wie gelähmt.", "Langfristig möchte ich ein festes Zuhause haben.", "Ich kann überall arbeiten, wo es WLAN gibt."]},
+ {lesson:L3,de:"die Wahrheit",sit:"Deine Mutter fragt: „Bist du auf Reisen immer glücklich?“ Du bist ehrlich.",uk:"Мама питає: «Ти в подорожах завжди щаслива?» Ти чесна.",ok:"Ehrlich gesagt, die Wahrheit ist: Ich vermisse euch.",opts:["Nein danke, ich habe eine Laktoseunverträglichkeit.", "Die Vorzüge sind Freiheit und Abenteuer.", "Ich verdiene meinen Lebensunterhalt mit Online-Kursen.", "Ehrlich gesagt, die Wahrheit ist: Ich vermisse euch."]},
+ {lesson:L3,de:"einen Weg einschlagen",sit:"Ein alter Schulfreund fragt: „Arbeitest du immer noch im Büro?“ Jetzt bist du digitale Nomadin.",uk:"Давній шкільний друг питає: «Ти все ще працюєш в офісі?» Тепер ти цифрова кочівниця.",ok:"Nein, ich habe einen ganz neuen Weg eingeschlagen.",opts:["Das klingt super!", "Nein, ich bin gerade unterwegs.", "Nein, ich habe einen ganz neuen Weg eingeschlagen.", "Die Vorzüge sind Freiheit und Abenteuer."]},
+ {lesson:L3,de:"die Laktoseunverträglichkeit",sit:"Im Café fragt der Kellner: „Möchten Sie Milch in den Kaffee?“",uk:"У кав’ярні офіціант питає: «Вам додати молока в каву?»",ok:"Nein danke, ich habe eine Laktoseunverträglichkeit.",opts:["Mein Traum ist ein Jahr auf Bali.", "Nein danke, ich habe eine Laktoseunverträglichkeit.", "Ich liebe das Nomadenleben!", "Das kann ich schwer einschätzen."]}
 ];
 
 // групи для «виделок»: зайві варіанти беруться з іншої групи, щоб не збігатися за змістом
@@ -447,7 +554,7 @@ var GRP={"der Betrieb":1,"die Ausbildung":1,"als Pflegekraft arbeiten":1,"das Ge
  "entstehen":3,"im Vergleich zu / im Gegensatz zu":3,"der Grund ist, dass":3,
  "streng sein":4,"schwierig":4,"schlecht":4,"froh":4,"laut":4,"häufig":4,"gefährlich":4,"traurig":4,
  "erledigen":5,
- "aufräumen":5,"etwas erledigen":5,"sich ausruhen":6,"sich vorbereiten":6,"pflegen":7,"die Hautpflege":7,"keinen festen Wohnsitz haben":8,"ortsunabhängig":8,"am Computer arbeiten":8,"über den eigenen Tellerrand hinausblicken":9,"Hals über Kopf":9,"die Finger von etwas lassen":9,"sich seine Zeit selber einteilen":10,"wählen":10,"der Liegestuhl":11,"faul":11,"genießen":11,"die finanzielle Unsicherheit":12,"anstrengend":12};
+ "aufräumen":5,"etwas erledigen":5,"sich ausruhen":6,"sich vorbereiten":6,"pflegen":7,"die Hautpflege":7,"keinen festen Wohnsitz haben":8,"ortsunabhängig":8,"am Computer arbeiten":8,"über den eigenen Tellerrand hinausblicken":9,"Hals über Kopf":9,"die Finger von etwas lassen":9,"sich seine Zeit selber einteilen":10,"wählen":10,"der Liegestuhl":11,"faul":11,"genießen":11,"die finanzielle Unsicherheit":12,"anstrengend":12,"seinen Lebensunterhalt verdienen":13,"der Auftrag, die Aufträge":13,"überall":8,"unterwegs":8,"das Nomadenleben":14,"der Traum":14,"der Graus":14,"der Vorzug, die Vorzüge":14,"sich in etwas stürzen":9,"einen Weg einschlagen":9,"die Wahrheit":15,"das Stichwort":15,"langfristig":16,"einschätzen":16,"wie gelähmt sein":16,"sich lohnen":17,"klingen":17};
 
 var KINDS={D:"Дія (що робити?)",R:"Хто? Що? (іменник)",O:"Який? Як? (опис)",Z:"Зв’язки й підсилювачі",F:"Ціла фраза / репліка",S:"Почати / додати",P:"Протиставити",U:"Підсумувати",I:"Підсилити думку"};
 var CORE=["D","R","O","Z","F"], CONN=["S","P","U","I"];
@@ -623,6 +730,50 @@ function afterSel(){R=null;save();renderLessons();renderStats();renderCards();re
 
 /* ===================== РЕНДЕР: КАРТКИ ===================== */
 var MODE_NOTE={today:"Порція до 20 карток: спершу «повторити», потім ті, яким настав час, потім нові.",all:"Усі фрази обраних уроків підряд.",rep:"Лише фрази, які ти позначила «Повторити».",new:"Лише фрази, які ще не відкривались."};
+/* ===================== ВПИСАТИ СЛОВО НА КАРТЦІ (режим UA → DE) ===================== */
+function lev(a,b){var r=[],i,j;for(j=0;j<=b.length;j++)r[j]=j;for(i=1;i<=a.length;i++){var p=r[0],n;r[0]=i;for(j=1;j<=b.length;j++){n=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=n}}return r[b.length]}
+var ART=/^(der|die|das)\s+/i;
+function deForms(c){var b=clean(c.de),o=[b];c.de.split(/\s*[\/,]\s*/).forEach(function(x){x=clean(x);if(x&&o.indexOf(x)<0)o.push(x)});return o}
+function checkWord(c,raw){
+  var v=String(raw).normalize("NFC").trim().replace(/[.!?]+$/,"");if(!v)return null;
+  var all=deForms(c);
+  if(all.indexOf(v)>=0)return{ok:true,msg:"Правильно!"};
+  var same=all.filter(function(a){return a.toLowerCase()===v.toLowerCase()})[0];
+  if(same)return{ok:true,msg:"Правильно! Зверни увагу на велику й малу літеру: "+same};
+  var sp=all.filter(function(a){return norm(a)===norm(v)})[0];
+  if(sp)return{ok:true,msg:"Правильно! Пишеться так: "+sp};
+  var vb=v.replace(ART,""),hasArt=ART.test(v),need=ART.test(all[0]);
+  var w=all.filter(function(a){return norm(a.replace(ART,""))===norm(vb)})[0];
+  if(w&&need)return{msg:hasArt?"Слово правильне, але артикль інший.":"Слово правильне. Додай ще артикль: der, die чи das?"};
+  if(w&&hasArt)return{msg:"Слово правильне, але тут воно без артикля."};
+  var plain=function(t){return t.toLowerCase().replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss").replace(ART,"")};
+  if(all.some(function(a){return plain(a)===plain(v)}))return{msg:"Майже! Перевір літери ä, ö, ü, ß."};
+  var d=Math.min.apply(null,all.map(function(a){return lev(norm(a.replace(ART,"")),norm(vb))}));
+  if(d<=Math.max(1,Math.min(4,Math.round(all[0].replace(ART,"").length/5))))return{msg:"Майже! Є маленька помилка в літерах."};
+  return{msg:"Ще ні. Спробуй ще раз або натисни «Показати»."};
+}
+function writeBox(c,card){
+  var w=el("div","write");w.dataset.kind="word";
+  var inp=document.createElement("input");inp.type="text";inp.id="cardIn";inp.className="win";inp.placeholder="Напиши німецькою";
+  inp.setAttribute("autocomplete","off");inp.setAttribute("autocapitalize","none");inp.setAttribute("autocorrect","off");inp.spellcheck=false;inp.setAttribute("aria-label","Впиши фразу німецькою");
+  var fb=el("p","fb wfb");fb.setAttribute("aria-live","polite");
+  var row=el("div","wrow"),sh=el("button","btn btn-plain btn-sm","Показати"),ck=el("button","btn btn-dark btn-sm","Перевірити");row.append(sh,ck);
+  function done(){inp.readOnly=true;sh.hidden=true;ck.textContent="Перевернути →";ck.dataset.flip="1";var u=w.querySelector(".uml");if(u)u.hidden=true}
+  function check(){
+    if(ck.dataset.flip){card.classList.add("flipped");return}
+    var r=checkWord(c,inp.value);if(!r)return;
+    inp.classList.remove("good","wrong");inp.classList.add(r.ok?"good":"wrong");fb.className="fb wfb "+(r.ok?"good":"wrong");fb.textContent=r.msg;
+    if(r.ok)done();
+  }
+  sh.onclick=function(e){e.stopPropagation();inp.value=clean(c.de);inp.classList.remove("wrong");fb.className="fb wfb";fb.textContent="";done()};
+  ck.onclick=function(e){e.stopPropagation();check()};
+  inp.addEventListener("click",function(e){e.stopPropagation()});
+  inp.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Enter"){e.preventDefault();check()}});
+  inp.addEventListener("input",function(){if(inp.readOnly)return;inp.classList.remove("wrong");fb.textContent=""});
+  w.addEventListener("click",function(e){e.stopPropagation()});
+  w.append(inp,fb,row);return w;
+}
+
 function renderCards(){
   $("#mode").value=S.mode;
   $("#rand").setAttribute("aria-pressed",S.rand?"true":"false");
@@ -655,7 +806,8 @@ function renderCards(){
   if(!rev)ft.append(sayBtn(sayText(c)));
   front.append(ft);
   front.append(el("div","main",'<p class="phrase">'+esc(rev?c.uk:c.de)+'</p>'));
-  front.append(el("div","hint","Торкнись, щоб перевернути"));
+  if(rev)front.append(writeBox(c,card));
+  front.append(el("div","hint",rev?"Або торкнись картки, щоб перевернути":"Торкнись, щоб перевернути"));
 
   var back=el("div","face back");
   var bh=el("div","back-head"),t=el("div","t");
@@ -1164,5 +1316,41 @@ function init(){
 init();
 })();
 </script>
+<script>
+/* Long German words: shrink the font until the word fits its card. Also adds ä ö ü ß keys to typing fields. */
+(function(){
+  const fit = el => {
+    if (!el.clientWidth) return;
+    el.style.fontSize = ''; el.style.overflowWrap = 'normal';
+    let n = parseFloat(getComputedStyle(el).fontSize);
+    while (n > 17 && el.scrollWidth > el.clientWidth){ n -= 1; el.style.fontSize = n + 'px'; }
+    if (el.style.fontSize) el.style.fontSize = (n - 1) + 'px';
+    el.style.overflowWrap = ''; el.dataset.fit = '1';
+  };
+  const all = again => document.querySelectorAll('.phrase,.big,.trans,.q,.fork-key').forEach(e => { if (again || !e.dataset.fit) fit(e); });
+  const IDS = ['backGap','gapIn','dictIn','dicIn','cardIn'];
+  const keys = () => IDS.forEach(id => {
+    const inp = document.getElementById(id); if (!inp || inp.readOnly || inp.disabled || inp.dataset.uml) return;
+    inp.dataset.uml = '1';
+    const row = document.createElement('div'); row.className = 'uml auto';
+    'äöüß'.split('').forEach(ch => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'uk'; b.textContent = ch;
+      b.addEventListener('pointerdown', e => e.preventDefault());
+      b.addEventListener('keydown', e => e.stopPropagation());
+      b.addEventListener('click', e => {
+        e.stopPropagation(); if (inp.readOnly || inp.disabled) return;
+        inp.focus(); inp.setRangeText(ch, inp.selectionStart, inp.selectionEnd, 'end');
+        inp.dispatchEvent(new Event('input', {bubbles:true}));
+      });
+      row.append(b);
+    });
+    (inp.closest('.wrow, p') || inp).after(row);
+  });
+  const run = () => { all(false); keys(); };
+  new MutationObserver(run).observe(document.body, {childList:true, subtree:true});
+  run(); if (document.fonts) document.fonts.ready.then(() => all(true)); addEventListener('resize', () => all(true));
+})();
+</script>
+
 
 </body></html>
